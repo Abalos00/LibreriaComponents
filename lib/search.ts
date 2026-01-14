@@ -7,7 +7,7 @@ function normalize(value: string) {
     .replace(/[\u0300-\u036f]/g, "");
 }
 
-export function filterByQuery(items: RegistryMeta[], query: string) {
+export function filterByQuery<T extends RegistryMeta>(items: T[], query: string): T[] {
   const normalized = normalize(query.trim());
   if (!normalized) return items;
 
