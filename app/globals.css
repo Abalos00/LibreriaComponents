@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 36 33% 95%;
+  --foreground: 24 18% 18%;
+  --card: 36 33% 98%;
+  --card-foreground: 24 18% 18%;
+  --popover: 36 33% 98%;
+  --popover-foreground: 24 18% 18%;
+  --primary: 18 71% 51%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 36 24% 88%;
+  --secondary-foreground: 24 18% 20%;
+  --muted: 36 20% 90%;
+  --muted-foreground: 24 10% 40%;
+  --accent: 182 45% 35%;
+  --accent-foreground: 0 0% 98%;
+  --destructive: 0 74% 50%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 30 12% 80%;
+  --input: 30 12% 80%;
+  --ring: 18 71% 51%;
+  --radius: 0.9rem;
+}
+
+.dark {
+  --background: 24 12% 8%;
+  --foreground: 36 24% 92%;
+  --card: 24 12% 12%;
+  --card-foreground: 36 24% 92%;
+  --popover: 24 12% 12%;
+  --popover-foreground: 36 24% 92%;
+  --primary: 18 72% 55%;
+  --primary-foreground: 24 15% 12%;
+  --secondary: 24 12% 18%;
+  --secondary-foreground: 36 24% 92%;
+  --muted: 24 10% 20%;
+  --muted-foreground: 36 12% 70%;
+  --accent: 182 45% 40%;
+  --accent-foreground: 24 15% 12%;
+  --destructive: 0 62% 48%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 24 8% 26%;
+  --input: 24 8% 26%;
+  --ring: 18 72% 55%;
+}
+
+* {
+  border-color: hsl(var(--border));
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-background text-foreground antialiased;
+  background-image: linear-gradient(
+      to right,
+      hsl(var(--border) / 0.35) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      hsl(var(--border) / 0.35) 1px,
+      transparent 1px
+    );
+  background-size: 28px 28px;
+  background-attachment: fixed;
+}
+
+pre.shiki {
+  background: transparent !important;
+}
+
+@keyframes preset-fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes preset-slide {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes preset-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@layer utilities {
+  .surface-panel {
+    @apply rounded-2xl border border-border/70 bg-card/80 shadow-[0_12px_40px_-30px_hsl(var(--foreground)/0.4)] backdrop-blur-sm;
+  }
+  .surface-panel-hover {
+    @apply transition-all duration-200 motion-reduce:transition-none hover:-translate-y-0.5 hover:shadow-[0_18px_50px_-34px_hsl(var(--foreground)/0.45)];
+  }
+  .chip {
+    @apply inline-flex items-center rounded-full border border-border/70 bg-background/70 px-2.5 py-1 text-xs font-semibold tracking-tight text-foreground;
+  }
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground;
+  }
+  .section-title {
+    @apply text-2xl font-semibold tracking-tight;
+  }
+  .motion-fade {
+    animation: preset-fade 0.45s ease-out both;
+  }
+  .motion-slide {
+    animation: preset-slide 0.5s ease-out both;
+  }
+  .motion-scale {
+    animation: preset-scale 0.5s ease-out both;
+  }
+  .motion-stagger {
+    animation: preset-slide 0.5s ease-out both;
+  }
+  .stagger-1 {
+    animation-delay: 0ms;
+  }
+  .stagger-2 {
+    animation-delay: 120ms;
+  }
+  .stagger-3 {
+    animation-delay: 240ms;
+  }
+}
