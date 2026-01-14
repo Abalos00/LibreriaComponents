@@ -1,5 +1,6 @@
 ﻿"use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { Github, PanelLeft, Menu } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -49,7 +50,9 @@ export function Topbar({
         </div>
 
         <div className="ml-auto flex flex-1 items-center justify-end gap-3">
-          <TopbarSearch className="max-w-xl flex-1" />
+          <Suspense fallback={null}>
+            <TopbarSearch className="max-w-xl flex-1" />
+          </Suspense>
 
           <div className="flex items-center gap-2">
             <Button asChild size="sm" variant="secondary" className="hidden lg:inline-flex">

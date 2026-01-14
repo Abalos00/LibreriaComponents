@@ -1,5 +1,7 @@
 ﻿import { CatalogView } from "@/components/catalog-view";
 
+import { Suspense } from "react";
+
 export default function CatalogPage({
   searchParams
 }: {
@@ -16,7 +18,9 @@ export default function CatalogPage({
           Filtra por categoría, etiqueta o búsqueda rápida para encontrar el bloque exacto.
         </p>
       </header>
-      <CatalogView initialQuery={initialQuery} />
+      <Suspense fallback={null}>
+        <CatalogView initialQuery={initialQuery} />
+      </Suspense>
     </div>
   );
 }
